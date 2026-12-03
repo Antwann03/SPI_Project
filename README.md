@@ -8,8 +8,8 @@ The SPI Master is built from five Verilog modules. `spi_master` is the top-level
 - spi_shift_reg handles serial-to-parallel (MISO) and parallel-to-serial (MOSI) shifting, and latches the received word into rx_data
 - spi_fsm sequences the transfer states (IDLE → TRANSFER → DONE), manages bit counting, and issues control signals to the other submodules
 
-# Verificaiton and Results
-Each submodule was verified individually with its own testbench before integration. The top-level spi_master_TB testbench then verified the full integrated design. MISO was driven witht he 16-bit test frame 0x1940 during simulation. Once completed a 16-bit transfer, rx_data correctly captured 0x1940, cofirming proper MISO sampling and latching behavior.
+# Verification and Results
+Each submodule was verified individually with its own testbench before integration. The top-level spi_master_TB testbench then verified the full integrated design. MISO was driven with the 16-bit test frame 0x1940 during simulation. Once a 16-bit transfer was completed, rx_data correctly captured 0x1940, confirming proper MISO sampling and latching behavior.
 ### Clock Divider (spi_clk_div)
 ![clk_div](SPI_Clk_Div_Simu_TB.png)
  
